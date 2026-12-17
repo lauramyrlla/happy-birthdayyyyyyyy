@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun ke-15 • 17 Desember 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --matcha: #E0F8C7;
+            --blush: #FFDADA;
+            --butter: #FFF8CF;
+            --rose: #FF788D;
+            --ink: #4A3E40;
+            --muted: #7A696C;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            /* Background gradasi pastel lebih hidup + pola titik lembut */
+            background-color: #FFFDF8;
+            background-image:
+                radial-gradient(rgba(255, 120, 141, 0.22) 1.5px, transparent 1.5px),
+                radial-gradient(rgba(167, 214, 121, 0.28) 1.5px, transparent 1.5px),
+                radial-gradient(circle at 6% 10%, rgba(255, 120, 141, 0.45) 0%, rgba(255, 218, 218, 0.72) 28%, transparent 56%),
+                radial-gradient(circle at 94% 12%, rgba(224, 248, 199, 0.95) 0%, rgba(224, 248, 199, 0.5) 38%, transparent 64%),
+                radial-gradient(circle at 50% 45%, rgba(255, 248, 207, 0.95) 0%, rgba(255, 248, 207, 0.55) 42%, transparent 70%),
+                radial-gradient(circle at 10% 88%, rgba(224, 248, 199, 0.92) 0%, rgba(255, 248, 207, 0.45) 40%, transparent 65%),
+                radial-gradient(circle at 90% 86%, rgba(255, 120, 141, 0.42) 0%, rgba(255, 218, 218, 0.72) 34%, transparent 62%),
+                linear-gradient(135deg, #FFDADA 0%, #FFF8CF 48%, #E0F8C7 100%);
+            background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-position: 0 0, 18px 18px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+            background-attachment: fixed;
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 22px 54px rgba(74, 62, 64, 0.08), 0 6px 18px rgba(255, 120, 141, 0.12);
+        }
+
+        .polaroid {
+            background: #FFFFFF;
+            padding: 12px 12px 20px 12px;
+            border-radius: 10px;
+            box-shadow: 0 14px 32px rgba(74, 62, 64, 0.09), 0 3px 8px rgba(255, 120, 141, 0.08);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+        }
+
+        .polaroid:hover {
+            transform: translateY(-7px) rotate(0deg) scale(1.02) !important;
+            box-shadow: 0 22px 44px rgba(255, 120, 141, 0.22);
+            z-index: 25;
+        }
+
+        /* Bingkai bulat foto pembuat kartu */
+        .creator-circle-wrap {
+            background: linear-gradient(135deg, #FF788D, #FFF8CF, #E0F8C7, #FFDADA);
+            padding: 5px;
+            border-radius: 9999px;
+            box-shadow: 0 16px 36px rgba(255, 120, 141, 0.24), 0 4px 12px rgba(74, 62, 64, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+
+        .creator-circle-wrap:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 42px rgba(255, 120, 141, 0.34);
+        }
+
+        /* Balon melayang */
+        @keyframes balloonFloatA {
+            0% { transform: translateY(108vh) translateX(0px) rotate(-3deg); }
+            25% { transform: translateY(78vh) translateX(14px) rotate(3deg); }
+            50% { transform: translateY(48vh) translateX(-12px) rotate(-2.5deg); }
+            75% { transform: translateY(18vh) translateX(12px) rotate(3deg); }
+            100% { transform: translateY(-22vh) translateX(-6px) rotate(-2deg); }
+        }
+
+        @keyframes balloonFloatB {
+            0% { transform: translateY(112vh) translateX(0px) rotate(3deg); }
+            25% { transform: translateY(82vh) translateX(-16px) rotate(-3.5deg); }
+            50% { transform: translateY(50vh) translateX(13px) rotate(2.5deg); }
+            75% { transform: translateY(20vh) translateX(-11px) rotate(-3deg); }
+            100% { transform: translateY(-24vh) translateX(8px) rotate(2deg); }
+        }
+
+        .balloon-float-a { animation: balloonFloatA linear infinite; }
+        .balloon-float-b { animation: balloonFloatB linear infinite; }
+
+        /* Sparkle / hiasan melayang pelan */
+        @keyframes gentleTwinkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.65; }
+            50% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+        }
+
+        .twinkle {
+            animation: gentleTwinkle 3.6s ease-in-out infinite;
+        }
+
+        /* Animasi api lilin */
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1.5deg); opacity: 0.96; }
+            50% { transform: scaleY(1.14) scaleX(0.92) rotate(2deg); opacity: 1; }
+        }
+
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 1.05s ease-in-out infinite;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .flame-out {
+            opacity: 0 !important;
+            transform: scale(0.15) !important;
+            animation: none !important;
+        }
+
+        @keyframes smokeRise {
+            0% { transform: translateY(0px) translateX(0px) scale(0.45); opacity: 0; }
+            25% { opacity: 0.72; }
+            65% { transform: translateY(-22px) translateX(6px) scale(1.25); opacity: 0.42; }
+            100% { transform: translateY(-42px) translateX(-5px) scale(1.9); opacity: 0; }
+        }
+
+        .smoke-puff { opacity: 0; transform-origin: center; }
+        .smoke-active { animation: smokeRise 1.8s ease-out forwards; }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #FF788D 0%, #ff8fa1 100%);
+            color: #FFFFFF;
+            box-shadow: 0 12px 26px rgba(255, 120, 141, 0.36);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-rose:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(255, 120, 141, 0.46);
+            filter: brightness(1.03);
+        }
+
+        .btn-rose:active { transform: translateY(0px); }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        [contenteditable="true"] {
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        [contenteditable="true"]:hover {
+            background-color: rgba(255, 255, 255, 0.45);
+            border-radius: 10px;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 0 0 2px rgba(255, 120, 141, 0.35);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-8">
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Bunting Banner (Bendera Segitiga Pastel) di Atas -->
+    <div class="fixed top-0 left-0 right-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 1200 110" preserveAspectRatio="none" class="w-full h-16 sm:h-24 opacity-90">
+            <path d="M-20,10 Q600,82 1220,10" fill="none" stroke="#b5d494" stroke-width="2.5"/>
+            <!-- Deretan bendera segitiga pastel -->
+            <polygon points="30,17 95,24 55,68" fill="#FFDADA" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="115,26 180,33 140,76" fill="#E0F8C7" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="200,34 265,39 228,82" fill="#FFF8CF" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="285,40 350,44 316,86" fill="#FF788D" fill-opacity="0.7" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="370,45 435,47 402,89" fill="#FFDADA" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="455,47 520,48 488,90" fill="#E0F8C7" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="540,48 605,48 573,90" fill="#FFF8CF" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="625,48 690,47 658,89" fill="#FF788D" fill-opacity="0.7" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="710,47 775,44 744,86" fill="#FFDADA" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="795,43 860,39 830,82" fill="#E0F8C7" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="880,38 945,32 918,76" fill="#FFF8CF" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="965,31 1030,24 1005,68" fill="#FF788D" fill-opacity="0.7" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="1050,22 1115,15 1092,60" fill="#FFDADA" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="1135,13 1195,7 1175,52" fill="#E0F8C7" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+    </div>
+
+    <!-- Kilau / Hiasan Halus di Latar Belakang -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <span class="twinkle absolute top-[18%] left-[7%] text-xl sm:text-2xl" style="animation-delay: 0s;">✨</span>
+        <span class="twinkle absolute top-[26%] right-[8%] text-lg sm:text-2xl" style="animation-delay: 1.2s;">🌸</span>
+        <span class="twinkle absolute top-[52%] left-[5%] text-lg sm:text-xl" style="animation-delay: 0.7s;">💛</span>
+        <span class="twinkle absolute top-[62%] right-[6%] text-xl sm:text-2xl" style="animation-delay: 1.8s;">✨</span>
+        <span class="twinkle absolute bottom-[16%] left-[10%] text-lg sm:text-2xl" style="animation-delay: 0.4s;">🌷</span>
+        <span class="twinkle absolute bottom-[22%] right-[11%] text-lg sm:text-xl" style="animation-delay: 2.1s;">💖</span>
+    </div>
+
+    <!-- Balon Pastel Melayang -->
+    <div id="balloonLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="balloon-float-a absolute left-[3%] sm:left-[5%]" style="animation-duration: 24s; animation-delay: -3s;">
+            <svg viewBox="0 0 90 140" class="w-14 sm:w-20 h-auto opacity-85 drop-shadow-sm">
+                <path d="M45 8 C22 8 10 28 10 52 C10 78 34 94 45 102 C56 94 80 78 80 52 C80 28 68 8 45 8 Z" fill="#FF788D"/>
+                <ellipse cx="30" cy="34" rx="7" ry="13" transform="rotate(-22 30 34)" fill="#FFFFFF" opacity="0.38"/>
+                <polygon points="41,102 49,102 45,108" fill="#e86479"/>
+                <path d="M45 108 Q40 122 47 138" fill="none" stroke="#b88c93" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="balloon-float-b absolute right-[3%] sm:right-[5%]" style="animation-duration: 27s; animation-delay: -11s;">
+            <svg viewBox="0 0 90 140" class="w-16 sm:w-22 h-auto opacity-90 drop-shadow-sm">
+                <path d="M45 8 C22 8 10 28 10 52 C10 78 34 94 45 102 C56 94 80 78 80 52 C80 28 68 8 45 8 Z" fill="#E0F8C7" stroke="#b9de92" stroke-width="1.5"/>
+                <ellipse cx="30" cy="34" rx="7" ry="13" transform="rotate(-22 30 34)" fill="#FFFFFF" opacity="0.55"/>
+                <polygon points="41,102 49,102 45,108" fill="#b9de92"/>
+                <path d="M45 108 Q50 123 43 138" fill="none" stroke="#99b879" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="balloon-float-b absolute left-[12%] sm:left-[15%]" style="animation-duration: 30s; animation-delay: -18s;">
+            <svg viewBox="0 0 90 140" class="w-12 sm:w-16 h-auto opacity-85">
+                <path d="M45 8 C22 8 10 28 10 52 C10 78 34 94 45 102 C56 94 80 78 80 52 C80 28 68 8 45 8 Z" fill="#FFF8CF" stroke="#e3d58d" stroke-width="1.5"/>
+                <ellipse cx="30" cy="34" rx="6" ry="12" transform="rotate(-22 30 34)" fill="#FFFFFF" opacity="0.6"/>
+                <polygon points="41,102 49,102 45,108" fill="#e3d58d"/>
+                <path d="M45 108 Q41 122 46 138" fill="none" stroke="#c7b873" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="balloon-float-a absolute right-[12%] sm:right-[16%]" style="animation-duration: 26s; animation-delay: -7s;">
+            <svg viewBox="0 0 90 140" class="w-13 sm:w-18 h-auto opacity-90">
+                <path d="M45 8 C22 8 10 28 10 52 C10 78 34 94 45 102 C56 94 80 78 80 52 C80 28 68 8 45 8 Z" fill="#FFDADA" stroke="#f0b4b4" stroke-width="1.5"/>
+                <ellipse cx="30" cy="34" rx="6" ry="12" transform="rotate(-22 30 34)" fill="#FFFFFF" opacity="0.5"/>
+                <polygon points="41,102 49,102 45,108" fill="#f0b4b4"/>
+                <path d="M45 108 Q49 122 44 138" fill="none" stroke="#c99595" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-4xl flex flex-col items-center space-y-12 sm:space-y-16 mt-6">
+
+        <!-- 1. HEADER -->
+        <header class="text-center flex flex-col items-center space-y-4 sm:space-y-5 pt-2">
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/90 border border-white shadow-sm backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-[#FF788D]"></span>
+                <span class="text-xs sm:text-[13px] font-semibold tracking-[0.1em] uppercase text-[#5E4E51]">
+                    17 Desember 2026 &bull; Ulang Tahun ke-15
+                </span>
+                <span class="w-2 h-2 rounded-full bg-[#9cc772]"></span>
+            </div>
+
+            <h1 contenteditable="true" class="font-serif-display text-4xl sm:text-6xl md:text-[62px] font-semibold text-[#4A3E40] tracking-tight leading-[1.12] px-3 py-1">
+                Selamat Ulang Tahun, <span class="italic text-[#FF788D]">Ke-15!</span>
+            </h1>
+
+            <p contenteditable="true" class="font-serif-display italic text-lg sm:text-xl text-[#6E5C5F] tracking-wide px-3 py-1">
+                Beda usia 4 tahun di antara kita, tapi cerita hangatnya selalu terasa dekat.
+            </p>
+        </header>
+
+        <!-- 2. KUE ULANG TAHUN 2 TINGKAT -->
+        <section class="glass-card w-full max-w-xl rounded-[32px] px-6 py-9 sm:py-12 flex flex-col items-center text-center">
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#7D6B6E] font-semibold mb-2">
+                Buat harapanmu lalu klik atau tiup lilinnya
+            </p>
+
+            <div id="cakeTrigger" onclick="toggleCandles()" class="cursor-pointer select-none transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] my-1" role="button" tabindex="0" aria-label="Tiup lilin kue ulang tahun" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCandles();}">
+                <svg viewBox="0 0 320 270" class="w-[250px] sm:w-[295px] h-auto overflow-visible">
+                    <defs>
+                        <filter id="cakeShadow" x="-15%" y="-15%" width="130%" height="140%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#4A3E40" flood-opacity="0.1"/>
+                        </filter>
+                        <linearGradient id="plateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#F5F0EB"/>
+                        </linearGradient>
+                        <linearGradient id="bottomTierGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FFDADA"/>
+                            <stop offset="55%" stop-color="#FFE7E7"/>
+                            <stop offset="100%" stop-color="#FFD2D2"/>
+                        </linearGradient>
+                        <linearGradient id="topTierGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FFFDF4"/>
+                            <stop offset="55%" stop-color="#FFF8CF"/>
+                            <stop offset="100%" stop-color="#F7F0C3"/>
+                        </linearGradient>
+                        <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#FF788D"/>
+                            <stop offset="50%" stop-color="#FFC66D"/>
+                            <stop offset="100%" stop-color="#FFF8CF"/>
+                        </linearGradient>
+                    </defs>
+
+                    <g filter="url(#cakeShadow)">
+                        <ellipse cx="160" cy="238" rx="126" ry="18" fill="url(#plateGrad)"/>
+                        <ellipse cx="160" cy="235" rx="112" ry="12" fill="#FFFFFF" opacity="0.92"/>
+                    </g>
+
+                    <g>
+                        <path d="M74,162 L74,220 C74,232 246,232 246,220 L246,162 Z" fill="url(#bottomTierGrad)"/>
+                        <path d="M74,196 C74,207 246,207 246,196 L246,206 C246,217 74,217 74,206 Z" fill="#FF788D" opacity="0.58"/>
+                        <g transform="translate(160, 210)">
+                            <path d="M0,0 C-10,-9 -18,-3 -12,4 C-8,8 -2,3 0,0 Z" fill="#FF788D"/>
+                            <path d="M0,0 C10,-9 18,-3 12,4 C8,8 2,3 0,0 Z" fill="#FF788D"/>
+                            <path d="M-2,2 L-7,12 M2,2 L7,12" stroke="#FF788D" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="0" cy="0" r="2.5" fill="#FFE6E6"/>
+                        </g>
+                        <ellipse cx="160" cy="162" rx="86" ry="16" fill="#FFEBEB"/>
+                        <g fill="#FFFDF9">
+                            <circle cx="88" cy="222" r="4"/>
+                            <circle cx="102" cy="225" r="4"/>
+                            <circle cx="117" cy="227" r="4"/>
+                            <circle cx="132" cy="228" r="4"/>
+                            <circle cx="146" cy="229" r="4"/>
+                            <circle cx="160" cy="229.5" r="4"/>
+                            <circle cx="174" cy="229" r="4"/>
+                            <circle cx="188" cy="228" r="4"/>
+                            <circle cx="203" cy="227" r="4"/>
+                            <circle cx="218" cy="225" r="4"/>
+                            <circle cx="232" cy="222" r="4"/>
+                        </g>
+                        <g fill="#E0F8C7" stroke="#b9de92" stroke-width="0.7">
+                            <circle cx="96" cy="168" r="5"/>
+                            <circle cx="112" cy="172" r="5"/>
+                            <circle cx="208" cy="172" r="5"/>
+                            <circle cx="224" cy="168" r="5"/>
+                        </g>
+                    </g>
+
+                    <g>
+                        <path d="M106,104 L106,158 C106,168 214,168 214,158 L214,104 Z" fill="url(#topTierGrad)"/>
+                        <path d="M106,104 C106,115 214,115 214,104 L214,114 C205,123 196,116 190,126 C183,134 176,120 168,125 C160,130 152,118 144,128 C136,136 128,119 120,124 C113,128 109,117 106,114 Z" fill="#E0F8C7"/>
+                        <ellipse cx="160" cy="104" rx="54" ry="12" fill="#EBFBD9"/>
+                        <g fill="#FFFFFF" opacity="0.95">
+                            <circle cx="122" cy="138" r="2.2"/>
+                            <circle cx="148" cy="147" r="2.2"/>
+                            <circle cx="176" cy="142" r="2.2"/>
+                            <circle cx="198" cy="135" r="2.2"/>
+                        </g>
+                        <g>
+                            <path d="M128,96 Q130,87 136,84" fill="none" stroke="#8fb370" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="128" cy="99" r="6" fill="#FF788D"/>
+                            <circle cx="126" cy="97" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+
+                            <path d="M192,96 Q190,87 184,84" fill="none" stroke="#8fb370" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="192" cy="99" r="6" fill="#FF788D"/>
+                            <circle cx="190" cy="97" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+                        </g>
+                    </g>
+
+                    <g transform="translate(145, 58)">
+                        <rect x="-3.5" y="0" width="7" height="44" rx="3" fill="#FFDADA" stroke="#FFFFFF" stroke-width="1"/>
+                        <line x1="0" y1="0" x2="0" y2="-6" stroke="#6D5E60" stroke-width="1.5" stroke-linecap="round"/>
+                        <path id="flame1" class="candle-flame" d="M0,-6 C-6,-12 -4,-22 0,-26 C4,-22 6,-12 0,-6 Z" fill="url(#flameGrad)"/>
+                        <circle id="smoke1" class="smoke-puff" cx="0" cy="-14" r="5.5" fill="#DFD9D4"/>
+                    </g>
+
+                    <g transform="translate(175, 54)">
+                        <rect x="-3.5" y="0" width="7" height="48" rx="3" fill="#FFF8CF" stroke="#FFFFFF" stroke-width="1"/>
+                        <line x1="0" y1="0" x2="0" y2="-6" stroke="#6D5E60" stroke-width="1.5" stroke-linecap="round"/>
+                        <path id="flame2" class="candle-flame" d="M0,-6 C-6,-12 -4,-22 0,-26 C4,-22 6,-12 0,-6 Z" fill="url(#flameGrad)"/>
+                        <circle id="smoke2" class="smoke-puff" cx="0" cy="-14" r="5.5" fill="#DFD9D4"/>
+                    </g>
+                </svg>
+            </div>
+
+            <p id="wishMessage" contenteditable="true" class="font-serif-display italic text-base sm:text-lg text-[#FF788D] min-h-[28px] opacity-0 transition-opacity duration-700 mt-1 px-2">
+                Semoga semua harapan manismu di usia ke-15 pelan-pelan terwujud. ✨
+            </p>
+
+            <button id="candleBtn" type="button" onclick="toggleCandles()" class="btn-rose mt-4 px-7 py-3 rounded-full text-sm font-semibold tracking-wide cursor-pointer">
+                Tiup Lilinnya
+            </button>
+        </section>
+
+        <!-- 3. GALERI 3 FOTO YANG BERULANG TAHUN -->
+        <section class="w-full flex flex-col items-center space-y-8 sm:space-y-10">
+            <div class="text-center space-y-1.5">
+                <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#4A3E40]">
+                    Sweet 15
+                </h2>
+                <p class="text-xs sm:text-sm text-[#7A696C]">
+                    Tetap jadi diri sendiri yang ceria.
+                </p>
+            </div>
+
+            <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8 items-center justify-items-center">
+                <div class="polaroid w-full max-w-[260px] -rotate-2" onclick="triggerUpload('photo1')">
+                    <input type="file" id="upload-photo1" accept="image/*" class="hidden" onchange="previewImage(event, 'photo1')">
+                    <div class="w-full aspect-[4/5] overflow-hidden rounded-[4px] bg-[#FFDADA]/45 relative group">
+                        <img id="img-photo1" src="1.jpeg" alt="Foto ulang tahun 1" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="polaroid w-full max-w-[265px] sm:-translate-y-4 rotate-1" onclick="triggerUpload('photo2')">
+                    <input type="file" id="upload-photo2" accept="image/*" class="hidden" onchange="previewImage(event, 'photo2')">
+                    <div class="w-full aspect-[4/5] overflow-hidden rounded-[4px] bg-[#FFF8CF]/75 relative group">
+                        <img id="img-photo2" src="2.jpeg" alt="Foto ulang tahun 2" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="polaroid w-full max-w-[260px] rotate-2" onclick="triggerUpload('photo3')">
+                    <input type="file" id="upload-photo3" accept="image/*" class="hidden" onchange="previewImage(event, 'photo3')">
+                    <div class="w-full aspect-[4/5] overflow-hidden rounded-[4px] bg-[#E0F8C7]/65 relative group">
+                        <img id="img-photo3" src="3.jpeg" alt="Foto ulang tahun 3" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PESAN UCAPAN PANJANG & HANGAT -->
+        <section class="glass-card w-full rounded-[32px] p-7 sm:p-12 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-serif-display italic text-2xl sm:text-3xl text-[#FF788D] font-semibold">
+                    Catatan panjang buat kamu,
+                </span>
+            </div>
+
+            <div id="birthdayMessage" contenteditable="true" class="text-[15px] sm:text-base leading-[1.9] text-[#524547] p-2.5 -ml-2.5 space-y-4">
+                <p>Selamat ulang tahun yang ke-15 di tanggal 17 Desember 2026 ini! Nggak kerasa banget waktu jalan begitu cepat, dan sekarang kamu sudah resmi masuk ke fase baru yang penuh cerita seru.</p>
+                <p>Walaupun umur kita beda 4 tahun, aku selalu senang dan bangga bisa lihat kamu tumbuh jadi pribadi yang makin ceria, baik hati, dan keren. Kadang lucu juga kalau diingat-ingat, jarak 4 tahun itu nggak pernah bikin cerita kita terasa jauh—justru selalu ada aja hal kecil yang bikin kita bisa ketawa bareng.</p>
+                <p>Di usia 15 tahun ini, aku doain semoga kamu selalu diberi kesehatan, kebahagiaan yang nggak ada habisnya, dikelilingi orang-orang yang tulus sayang sama kamu, dan dijauhkan dari hal-hal yang bikin sedih. Semoga semua mimpi, harapan, dan cita-cita yang lagi kamu kejar pelan-pelan bisa terwujud satu per satu.</p>
+                <p>Jangan pernah capek jadi diri sendiri yang apa adanya ya, karena kamu sudah luar biasa banget. Tetap semangat belajar, tetap ceria, dan selamat menikmati hari spesialmu hari ini! 🎉✨</p>
+            </div>
+
+            <div class="pt-3 flex items-center gap-3 text-xs text-[#7A696C] font-medium">
+                <span class="w-10 h-[1.5px] bg-[#FF788D]/65"></span>
+                <span>17 Desember 2026 &mdash; Doa terbaik untukmu</span>
+            </div>
+        </section>
+
+        <!-- 5. FOTO BULAT PEMBUAT KARTU DI BAWAH -->
+        <section class="flex flex-col items-center text-center space-y-3 pt-2 pb-4">
+            <div class="creator-circle-wrap w-32 h-32 sm:w-40 sm:h-40 relative group" onclick="triggerUpload('sender')">
+                <input type="file" id="upload-sender" accept="image/*" class="hidden" onchange="previewImage(event, 'sender')">
+                <div class="w-full h-full rounded-full overflow-hidden bg-[#FFDADA]/60 relative">
+                    <img id="img-sender" src="4.jpg" alt="Foto pembuat kartu" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-[#4A3E40]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[11px] font-semibold tracking-wider uppercase">
+                        Ganti Foto
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p contenteditable="true" class="font-serif-display italic text-lg sm:text-xl text-[#FF788D] font-semibold px-2">
+                    from LALA CANTIKK BNGTT 
+                </p>
+                <p contenteditable="true" class="text-xs sm:text-sm text-[#7A696C] tracking-wide px-2">
+                    Semoga kamu suka ya sama kejutan kecil ini!
+                </p>
+            </div>
+        </section>
+
+        <footer class="text-center pb-2">
+            
+        </footer>
+
+    </main>
+
+    <script>
+        let candlesLit = true;
+
+        function toggleCandles() {
+            const flame1 = document.getElementById('flame1');
+            const flame2 = document.getElementById('flame2');
+            const smoke1 = document.getElementById('smoke1');
+            const smoke2 = document.getElementById('smoke2');
+            const btn = document.getElementById('candleBtn');
+            const wish = document.getElementById('wishMessage');
+
+            if (candlesLit) {
+                flame1.classList.add('flame-out');
+                flame2.classList.add('flame-out');
+
+                smoke1.classList.remove('smoke-active');
+                smoke2.classList.remove('smoke-active');
+                void smoke1.offsetWidth;
+                void smoke2.offsetWidth;
+                smoke1.classList.add('smoke-active');
+                smoke2.classList.add('smoke-active');
+
+                wish.classList.remove('opacity-0');
+                wish.classList.add('opacity-100');
+                btn.textContent = 'Nyalakan Lilin Lagi';
+
+                fireConfetti(130);
+                candlesLit = false;
+            } else {
+                flame1.classList.remove('flame-out');
+                flame2.classList.remove('flame-out');
+                wish.classList.remove('opacity-100');
+                wish.classList.add('opacity-0');
+                btn.textContent = 'Tiup Lilinnya';
+                candlesLit = true;
+            }
+        }
+
+        function triggerUpload(id) {
+            const input = document.getElementById('upload-' + id);
+            if (input) input.click();
+        }
+
+        function previewImage(event, id) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = document.getElementById('img-' + id);
+                if (img && e.target && e.target.result) {
+                    img.src = e.target.result;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+        const pastelPalette = ['#E0F8C7', '#FFDADA', '#FFF8CF', '#FF788D'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function fireConfetti(count = 120) {
+            const cakeEl = document.getElementById('cakeTrigger');
+            let originX = canvas.width / 2;
+            let originY = canvas.height * 0.42;
+
+            if (cakeEl) {
+                const rect = cakeEl.getBoundingClientRect();
+                originX = rect.left + rect.width / 2;
+                originY = rect.top + rect.height * 0.35;
+            }
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: originX + (Math.random() - 0.5) * 120,
+                    y: originY + (Math.random() - 0.5) * 30,
+                    w: Math.random() * 8 + 5,
+                    h: Math.random() * 5 + 3,
+                    color: pastelPalette[Math.floor(Math.random() * pastelPalette.length)],
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: -(Math.random() * 7 + 4),
+                    gravity: 0.22 + Math.random() * 0.08,
+                    drag: 0.99,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.22,
+                    alpha: 1
+                });
+            }
+
+            if (!animId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.alpha > 0.02 && p.y < canvas.height + 40);
+
+            for (const p of particles) {
+                p.vx *= p.drag;
+                p.vy = p.vy * p.drag + p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.vRot;
+                if (p.y > canvas.height * 0.78) p.alpha -= 0.025;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            }
+
+            if (particles.length > 0) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                animId = null;
+            }
+        }
+    </script>
+</body>
+</html>
